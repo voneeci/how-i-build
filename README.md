@@ -1,6 +1,6 @@
 # How I build
 
-Two working documents that show how I plan and deliver data products, and how I set up and run projects with a team of AI agents, each with one role.
+Two working documents that show how I plan and deliver data products, and how I set up and run projects with a team of AI agents, each with one role. I used them as a guide while I work, but also to give to my agents in the planning phase to provide structure and maintain scope. 
 
 | Document | What it is | Read it here | Interactive version |
 | --- | --- | --- | --- |
