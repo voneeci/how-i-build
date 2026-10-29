@@ -2,7 +2,7 @@
 
 Every step in order of operation, from framing to close. Each step says what it needs first and when to do it. From the wiki curator's best-practice research.
 
-> This is the Markdown version. The interactive version (tick boxes, project-type filter, copy buttons that fill in your project name) is [project-setup-checklist.html](project-setup-checklist.html): open it from GitHub Pages, or download it and open it in a browser.
+> This is the Markdown version. The interactive version (tick boxes, project-type filter, copy buttons that fill in your project name) is [project-setup-checklist.html](https://voneeci.github.io/how-i-build/project-setup-checklist.html), which opens in your browser.
 
 In the prompts, replace [PROJECT] with the project name and [FOLDER] with its folder. **You** marks a step you do yourself; any other label names the agent that gets the prompt.
 

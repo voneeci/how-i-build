@@ -2,7 +2,7 @@
 
 How a database or data product gets delivered well, from the first business conversation to the end of hypercare. The trunk line is the phase order every major framework agrees on. The coloured lines are workstreams that run beside it. Pick a station to see what gets done, the gate that closes it, the tools used, and how the enterprise team version differs from the lean solo version.
 
-> This is the Markdown version. The interactive version (line map, tabs, tool filter) is [data-product-delivery-map.html](data-product-delivery-map.html): open it from GitHub Pages, or download it and open it in a browser.
+> This is the Markdown version. The interactive version (line map, tabs, tool filter) is [data-product-delivery-map.html](https://voneeci.github.io/how-i-build/data-product-delivery-map.html), which opens in your browser.
 
 ## Contents
 
