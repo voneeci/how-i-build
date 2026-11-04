@@ -18,4 +18,5 @@ The Markdown files read straight on GitHub. The HTML files are the interactive v
 | Build agent | Builds one repository, slice by slice, against tests it may not change |
 | Code-check agent | Reviews only the diff and the spec, runs independent checks and reports; never builds |
 | Documents agent | Drafts and finishes client documents and PDFs in a house voice |
+| Guardrails agent | Owns the project's rule file, hook and checks, and nothing else |
 | Files and git agent | Commits, moves and deletes files, and keeps the shared rules file |
