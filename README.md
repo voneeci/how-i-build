@@ -4,7 +4,7 @@ Two working documents that show how I plan and deliver data products, and how I 
 
 | Document | What it is | Read it here | Interactive version |
 | --- | --- | --- | --- |
-| Data Product Delivery Map | How a database or data product gets delivered, from the business case to the end of hypercare: eleven phases, eight workstreams, the gate that closes each phase, tool choices with their evidence, and three worked examples. Every claim is cited. | [Markdown](data-product-delivery-map.md) | [HTML](https://voneeci.github.io/how-i-build/data-product-delivery-map.html) |
+| Data Product Delivery Map | How a database or data product gets delivered, from the business case to the end of hypercare: twelve phases, nine workstreams, the gate that closes each phase, tool choices with their evidence, and three worked examples. Every claim is cited. | [Markdown](data-product-delivery-map.md) | [HTML](https://voneeci.github.io/how-i-build/data-product-delivery-map.html) |
 | Project Setup Checklist | Every step of a new project in order, from framing to close: what each step needs first, when to do it, who does it, and a ready prompt for the agent that does it. | [Markdown](project-setup-checklist.md) | [HTML](https://voneeci.github.io/how-i-build/project-setup-checklist.html) |
 
 The Markdown files read straight on GitHub. The HTML files are the interactive versions: a line map with tabs and a tool filter, and a checklist with tick boxes, a project-type filter and copy buttons. The HTML links open them straight from this repository's [GitHub Pages site](https://voneeci.github.io/how-i-build/).

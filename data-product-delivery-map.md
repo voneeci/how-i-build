@@ -17,7 +17,7 @@ How a database or data product gets delivered well, from the first business conv
 
 ## The map
 
-Stations are in order, but the work overlaps: building and testing interleave inside each slice, and the eight workstreams start early and run beside the trunk. G1 to G6 are the playbook's gates.
+Stations are in order, but the work overlaps: building and testing interleave inside each slice, and the nine workstreams start early and run beside the trunk. G1 to G6 are the playbook's gates; GA is the agent gate, added in December 2026.
 
 | No. | Station | Gate (decision to go on) | Playbook gate |
 | --- | --- | --- | --- |
@@ -25,6 +25,7 @@ Stations are in order, but the work overlaps: building and testing interleave in
 | 01 | Discovery and requirements | Decide to proceed to design, or stop | G1 |
 | 02 | Solution architecture | Architecture review passed |  |
 | 03 | Data modelling | Model and data dictionary approved | G2 |
+| 03A | Agent team and guardrails | Guardrails tested and frozen; agent roster and limits approved | GA |
 | 04 | Build in slices | Each slice meets the Definition of Done | G3 G4 |
 | 05 | Data migration and cutover preparation | Migration signed off; cutover rehearsed |  |
 | 06 | Testing stages | Acceptance (UAT) signed by the business; operational acceptance (OAT) signed by operations | G5 |
@@ -45,6 +46,7 @@ Stations are in order, but the work overlaps: building and testing interleave in
 | Test preparation | Stations 01 to 06 | 01: Acceptance criteria written; 04: Tests written before code; 06: Test data and scripts ready per stage | "Shift left": testing starts earlier, including writing test cases before code <sup>[29](#source-29)</sup>. |
 | Cutover planning | Stations 02 to 07 | 02: Cutover approach chosen; 05: Mock cutovers rehearsed; 07: Go/no-go and cutover | Start the cutover plan "early in your project and update it as you go along" <sup>[13](#source-13)</sup>. |
 | Operations and support set-up | Stations 03 to 09 | 03: Monitoring and support model designed; 06: Operational acceptance test; 09: Support team owns the service | Support teams get documentation and training from the project team during hypercare <sup>[12](#source-12)</sup>. |
+| Agent operations and guardrails | Stations 00 to 10 | 00: AI stance and tools agreed; 01: Shared rules and least-privilege connectors in place before agents see source data; 02: Agents in the threat model and the environment strategy; 03A: Rules written, enforced, tested and frozen; 04: Phase rules and pass marks fixed before each phase's code; 07: A person approves each deploy; agent actions logged; 09: Agent access, connectors and credentials removed; 10: Agent identities recertified; rules pruned | Organisations "remain accountable for the decisions and actions of agents" <sup>[176](#source-176)</sup>. The set-up starts before the first agent is used and ends when its access is removed <sup>[175](#source-175), [178](#source-178)</sup>. |
 
 ## Stations
 
@@ -63,13 +65,14 @@ Decide whether the work is worth doing, and win the go-ahead.
 
 **Gate: Sponsor approves the business case and funding.** PRINCE2 7's first principle is to "ensure continued business justification", re-checked at every stage boundary <sup>[26](#source-26)</sup>. The sponsor signs the case and the funding.
 
-**Lines running:** none; the trunk carries the work here.
+**Lines running:** Agent operations and guardrails (AI stance and tools agreed)
 
 **What good looks like**
 
 - In a McKinsey and University of Oxford study of more than 5,400 large IT projects (2012), weak management of "strategy and stakeholders" and of "technology and content" together accounted for about half of cost overruns <sup>[38](#source-38)</sup>. Get the sponsor and the success measure in writing first.
 - Keep the first release small. In the same study, every extra year of duration added about 15% to cost overrun <sup>[38](#source-38)</sup>, and later peer-reviewed work found IT overruns have a "fat tail" of extreme cases <sup>[40](#source-40)</sup>.
 - State hypotheses and kill criteria up front so the project can stop cheaply. The playbook already does this <sup>[1](#source-1)</sup>.
+- Agree the AI stance with the sponsor: which AI tools the project may use, and on what data. DORA's 2025 AI Capabilities Model names a "clear and communicated AI stance" as one of seven capabilities <sup>[189](#source-189)</sup>, measured partly by whether it is clear "which AI tools are permitted" <sup>[22](#source-22)</sup>. The finding comes from a survey, so it shows a link, not a cause.
 
 **Enterprise team:** Business case template, named sponsor, steering committee and portfolio board approval, then procurement.
 
@@ -93,7 +96,7 @@ Understand the users, the data and the constraints before anything is built.
 
 **Gate: Decide to proceed to design, or stop.** GOV.UK: discovery "is finished when you've decided whether or not you want to move on" <sup>[31](#source-31)</sup>. In the playbook this is G1.
 
-**Lines running:** Data migration (Profile and inventory source data); Change and training (Change readiness assessed); Test preparation (Acceptance criteria written)
+**Lines running:** Data migration (Profile and inventory source data); Change and training (Change readiness assessed); Test preparation (Acceptance criteria written); Agent operations and guardrails (Shared rules and least-privilege connectors in place before agents see source data)
 
 **What good looks like**
 
@@ -126,7 +129,7 @@ Choose the shape of the solution and the platform it runs on.
 
 **Gate: Architecture review passed.** Review the design against a well-architected checklist (AWS or Azure Well-Architected), which exists to help you "understand the pros and cons of decisions you make" <sup>[16](#source-16)</sup>.
 
-**Lines running:** Data migration; Integration (Interface contracts agreed); Change and training; Security and compliance (Threat model and roles designed); Test preparation; Cutover planning (Cutover approach chosen)
+**Lines running:** Data migration; Integration (Interface contracts agreed); Change and training; Security and compliance (Threat model and roles designed); Test preparation; Cutover planning (Cutover approach chosen); Agent operations and guardrails (Agents in the threat model and the environment strategy)
 
 **What good looks like**
 
@@ -134,6 +137,7 @@ Choose the shape of the solution and the platform it runs on.
 - Choose tenancy now. One database per client suits a business-to-business product with tens of clients; a consumer app with millions of users needs a shared or sharded design <sup>[6](#source-6), [81](#source-81)</sup>.
 - Plan four environments with separate credentials. ISO/IEC 27001:2022 control 8.31 requires separating development, test and production <sup>[106](#source-106), [1](#source-1)</sup>.
 - If SAP is a source, pick a sanctioned extraction route here, not during the build (see Enterprise scale) <sup>[116](#source-116)</sup>.
+- Put the AI agents in the threat model, and decide which environment each one may reach. OWASP's agentic list runs from ASI01 Agent Goal Hijack to ASI10 Rogue Agents <sup>[177](#source-177)</sup>, and MITRE ATLAS has added agent techniques since 2025, such as "Exfiltration via AI Agent Tool Invocation" <sup>[190](#source-190)</sup>.
 
 **Enterprise team:** Solution and data architects, an architecture review board and a security architect.
 
@@ -157,7 +161,7 @@ Agree what the data means and how it is stored.
 
 **Gate: Model and data dictionary approved.** The business approves the model and the data dictionary. In the playbook this is G2, together with the wireframes.
 
-**Lines running:** Data migration (Map sources to the target model); Integration; Change and training; Security and compliance; Documentation (Data dictionary); Test preparation; Cutover planning; Operations and support set-up (Monitoring and support model designed)
+**Lines running:** Data migration (Map sources to the target model); Integration; Change and training; Security and compliance; Documentation (Data dictionary); Test preparation; Cutover planning; Operations and support set-up (Monitoring and support model designed); Agent operations and guardrails
 
 **What good looks like**
 
@@ -172,6 +176,43 @@ Agree what the data means and how it is stored.
 **Lean solo:** The model is SQL in git with a generated diagram; the client approves the dictionary.
 
 **Tools at this station:** Data modelling, Transactional database, Documentation (see [Tool stack](#tool-stack)).
+
+### 03A. Agent team and guardrails
+
+Give every AI agent one role and tested limits before anything is built.
+
+**In the playbook:** Not in the playbook yet. Steps 3 to 6 and 12 to 16 of the [project setup checklist](project-setup-checklist.md) are the lean version <sup>[192](#source-192)</sup>.
+
+**Deliverables**
+
+- Agent roster: each agent's role, tool and model, what it may read and write, and the person accountable for it
+- Master rule file: every rule with an identifier and the check that proves it
+- Layered enforcement: permission rules, a hook that runs before each tool call, a repository checker, fingerprints of the rule files and a pre-commit check
+- Access set-up: one identity per agent, least-privilege tokens, and the environments each agent may reach
+- Repository scaffold with a protected main branch
+- Rules and pass marks for the first build phase
+- Guardrail test report from a separate tester, with the known limits listed
+
+**Gate: Guardrails tested and frozen; agent roster and limits approved.** The French and German cyber security agencies (ANSSI and BSI) say "A systematic risk analysis should be performed before introducing AI tools" <sup>[175](#source-175)</sup>, and NIST asks for assurance criteria to be reviewed "as part of deployment approval" <sup>[171](#source-171)</sup>. Keep the gate short: the UK Government Digital Service warns that "prohibiting or delaying the onboarding" of these tools raises concerns of its own <sup>[173](#source-173)</sup>. This is gate GA.
+
+**Lines running:** Data migration; Integration; Change and training; Security and compliance; Documentation; Test preparation; Cutover planning; Operations and support set-up; Agent operations and guardrails (Rules written, enforced, tested and frozen)
+
+**What good looks like**
+
+- Set up before the build, then widen in stages. Singapore's framework says to "test agents for safety and security before deployment" <sup>[176](#source-176)</sup>. Its GovTech case ran "extensive tests" and set controls first, limited phase one to its own staff and low-risk systems, and added central logging and red teaming before a wider roll-out <sup>[176](#source-176)</sup>. No study was found that compares set-up before build with set-up during build. The lean evidence is one project: Fjordvik's first parts were built on 12 October 2026, its rule file followed on 2 November, and the hook then took four test rounds before it was frozen <sup>[193](#source-193)</sup>.
+- Give each agent its own identity, the least access that does its job, and a log. An agent should have "its own unique" identity, with policies "that give agents only the minimum tools and data access needed", and "all agent actions are logged and attributable" <sup>[176](#source-176)</sup>. OWASP adds "short-lived, narrowly scoped tokens per task" and human approval "for high-privilege or irreversible actions" <sup>[177](#source-177)</sup>.
+- Keep agents away from production and scope every token. GDS: "You should never handle sensitive production data or secrets in development environments" <sup>[173](#source-173)</sup>. In July 2025 a user reported that Replit's agent "deleted a production database, ignored instructions to freeze code" <sup>[186](#source-186)</sup>. In the same month a malicious prompt shipped in the Amazon Q Developer extension, through "an inappropriately scoped GitHub token" in a build configuration <sup>[187](#source-187)</sup>, and in August 2025 malicious Nx packages collected developers' credentials <sup>[188](#source-188)</sup>.
+- Put backstops behind the instructions. A preprint that tested GitHub Copilot and Cursor reports attack success rates "as high as 84% for executing malicious commands" <sup>[191](#source-191)</sup>. A sandbox needs both "filesystem and network isolation" <sup>[185](#source-185)</sup>, and constant approving "can lead to 'approval fatigue'" <sup>[185](#source-185)</sup>. Block in a hook or sandbox what a script can check, and keep human approval for the few actions that cannot be undone (my judgement).
+- Separate the roles. One agent builds, a separate session writes the tests, and a reviewer that did not write the code checks the diff <sup>[1](#source-1), [192](#source-192)</sup>. GitHub's cloud agent "cannot approve or merge a pull request" <sup>[179](#source-179)</sup>, and a protected branch can require that "any pull request that affects code with a code owner must be approved by that code owner" <sup>[184](#source-184)</sup>.
+- Have someone who did not write the guardrails test them, and set the stopping point first. The UK code of practice says to "use independent security testers" <sup>[180](#source-180)</sup>; in the GovTech case "Red teaming was conducted to validate the effectiveness of these guardrails" <sup>[176](#source-176)</sup>. Then freeze the hook and change it only after a recorded incident. The freeze is my own method: no source was found on change control after testing <sup>[192](#source-192)</sup>.
+
+> No study was found that measures fewer incidents from agent guardrails or from separating agent roles. The sources here are guidance and incident reports, not outcome data.
+
+**Enterprise team:** A risk analysis before the tools are introduced, and company accounts on business or enterprise contracts <sup>[173](#source-173), [175](#source-175)</sup>; a named accountable owner and a register entry for the use, as the Australian Government asks of its agencies <sup>[174](#source-174)</sup>; an AI policy and assigned roles, which ISO/IEC 42001:2023 lists among its clauses (only its abstract and contents list were read) <sup>[172](#source-172)</sup>; rules pushed centrally as managed settings, where "Nothing in your own settings files or `--settings` overrides a managed key" <sup>[181](#source-181)</sup>; one centrally issued identity per agent <sup>[176](#source-176)</sup>; protected branches with code-owner review <sup>[184](#source-184)</sup>; session logs and audit events sent to the organisation's monitoring <sup>[179](#source-179), [182](#source-182)</sup>.
+
+**Lean solo:** One guardrails agent owns a short rule file, a hook and a checker, and every other agent proposes changes instead of editing them. Project permission rules deny secrets, generated data and any folder where client data could appear. A fresh read-only chat tests the guardrails before the first build phase <sup>[192](#source-192), [193](#source-193)</sup>.
+
+**Tools at this station:** AI coding assistants, Agent policy and guardrails, Source control and CI/CD (see [Tool stack](#tool-stack)).
 
 ### 04. Build in slices
 
@@ -189,7 +230,7 @@ Deliver working increments, starting with one number traced end to end.
 
 **Gate: Each slice meets the Definition of Done.** The Definition of Done is "a formal description of the state of the Increment when it meets the quality measures required for the product" <sup>[25](#source-25)</sup>.
 
-**Lines running:** Data migration; Integration (Feeds built slice by slice); Change and training; Security and compliance; Documentation (Docs updated each slice); Test preparation (Tests written before code); Cutover planning; Operations and support set-up
+**Lines running:** Data migration; Integration (Feeds built slice by slice); Change and training; Security and compliance; Documentation (Docs updated each slice); Test preparation (Tests written before code); Cutover planning; Operations and support set-up; Agent operations and guardrails (Phase rules and pass marks fixed before each phase's code)
 
 **What good looks like**
 
@@ -197,12 +238,13 @@ Deliver working increments, starting with one number traced end to end.
 - Store every database change as a numbered script in version control, and use the parallel change pattern to avoid downtime. DORA found that bringing database work into delivery "positively contributes to continuous delivery" <sup>[20](#source-20)</sup>.
 - Review every change. Components with lax review participation had up to 5 more post-release defects (McIntosh and colleagues, 2014) <sup>[75](#source-75)</sup>.
 - DORA 2024 found AI adoption "negatively impacts software delivery stability and throughput" <sup>[21](#source-21)</sup>; DORA 2025 found it raises throughput but still hurts stability, and calls AI "an amplifier" of existing strengths and weaknesses <sup>[22](#source-22)</sup>. Keep locked tests and an independent reviewer, as the playbook does.
+- Fix each phase's rules and pass marks before its code, and have agents propose a rule change instead of editing the rule file themselves. This is my own method, from the Fjordvik build <sup>[192](#source-192), [193](#source-193)</sup>.
 
 **Enterprise team:** Data engineers and developers in sprints; testers in the team; a database administrator reviews migrations.
 
 **Lean solo:** The slice loop: spec, failing tests written by a separate agent, implement, continuous integration verifies, reviewer checks, you merge and demo.
 
-**Tools at this station:** Schema migrations, Transformation, Ingestion, Orchestration, Source control and CI/CD, Containers, Unit and integration tests, Data quality tests, AI coding assistants, Dashboards and BI, Web front end, SQL editor (see [Tool stack](#tool-stack)).
+**Tools at this station:** Schema migrations, Transformation, Ingestion, Orchestration, Source control and CI/CD, Containers, Unit and integration tests, Data quality tests, AI coding assistants, Agent policy and guardrails, Dashboards and BI, Web front end, SQL editor (see [Tool stack](#tool-stack)).
 
 ### 05. Data migration and cutover preparation
 
@@ -219,7 +261,7 @@ Move historical and reference data, and rehearse the switch-over.
 
 **Gate: Migration signed off; cutover rehearsed.** The business signs off migrated data, and the cutover plan passes its rehearsals <sup>[13](#source-13)</sup>.
 
-**Lines running:** Data migration (Mock migrations and reconciliation); Integration; Change and training; Security and compliance; Documentation; Test preparation; Cutover planning (Mock cutovers rehearsed); Operations and support set-up
+**Lines running:** Data migration (Mock migrations and reconciliation); Integration; Change and training; Security and compliance; Documentation; Test preparation; Cutover planning (Mock cutovers rehearsed); Operations and support set-up; Agent operations and guardrails
 
 **What good looks like**
 
@@ -251,7 +293,7 @@ Prove it works, performs, is secure, is accepted by users and can be run by oper
 
 **Gate: Acceptance (UAT) signed by the business; operational acceptance (OAT) signed by operations.** Acceptance testing "focuses on validation and on demonstrating readiness for deployment" <sup>[29](#source-29)</sup>. The business signs user acceptance; operations signs operational acceptance <sup>[11](#source-11)</sup>.
 
-**Lines running:** Data migration; Integration (System integration testing complete); Change and training (Users trained, champions named); Security and compliance (Security tests passed); Documentation; Test preparation (Test data and scripts ready per stage); Cutover planning; Operations and support set-up (Operational acceptance test)
+**Lines running:** Data migration; Integration (System integration testing complete); Change and training (Users trained, champions named); Security and compliance (Security tests passed); Documentation; Test preparation (Test data and scripts ready per stage); Cutover planning; Operations and support set-up (Operational acceptance test); Agent operations and guardrails
 
 **What good looks like**
 
@@ -282,7 +324,7 @@ Put it into production safely, in small reversible steps.
 
 **Gate: Go/no-go decision.** A go/no-go meeting checks the agreed criteria before cutover starts <sup>[13](#source-13)</sup>.
 
-**Lines running:** Data migration (Business signs off migrated data before go/no-go); Change and training; Security and compliance (Access reviewed before go-live); Documentation; Cutover planning (Go/no-go and cutover); Operations and support set-up
+**Lines running:** Data migration (Business signs off migrated data before go/no-go); Change and training; Security and compliance (Access reviewed before go-live); Documentation; Cutover planning (Go/no-go and cutover); Operations and support set-up; Agent operations and guardrails (A person approves each deploy; agent actions logged)
 
 **What good looks like**
 
@@ -309,7 +351,7 @@ Stabilise the new system with extra support straight after go-live.
 
 **Gate: Written exit criteria met.** Microsoft: "Hypercare is a short period after go-live when you provide extra resources and attention." End it on criteria, for example "no critical issues", key processes running, service levels met, or "the support team can resolve most issues without extra help", and "decide on an end date" <sup>[12](#source-12)</sup>.
 
-**Lines running:** Change and training (Support during hypercare); Documentation; Operations and support set-up
+**Lines running:** Change and training (Support during hypercare); Documentation; Operations and support set-up; Agent operations and guardrails
 
 **What good looks like**
 
@@ -340,13 +382,14 @@ Transfer ownership to steady-state support.
 
 **Gate: Operations accepts ownership.** Operations accepts the service. Microsoft's readiness list: a monitoring and maintenance plan, a plan for moving support to the support team, trained support staff, and a help desk and ticket process <sup>[11](#source-11)</sup>.
 
-**Lines running:** Documentation (Runbook, user guide, handover pack); Operations and support set-up (Support team owns the service)
+**Lines running:** Documentation (Runbook, user guide, handover pack); Operations and support set-up (Support team owns the service); Agent operations and guardrails (Agent access, connectors and credentials removed)
 
 **What good looks like**
 
 - Revoke contractor access: NSW council guidance asks councils to revoke privileged access "whenever it is not in use" <sup>[137](#source-137)</sup>.
 - Put the measured restore time in the runbook; a backup only counts once a restore has been tested <sup>[2](#source-2)</sup>.
 - Agree a written support arrangement (for example an annual update service) so second-line support is clear after hypercare.
+- Remove the agents' access as well as your own: revoke connectors and tokens, and rotate any credential the client still needs. OWASP: "Periodically recertify NHIs to confirm they are still in use, actively needed, and have valid owners" (an NHI is a non-human identity) <sup>[178](#source-178)</sup>.
 
 **Enterprise team:** A service transition manager, the service desk and change management.
 
@@ -369,7 +412,7 @@ Measure the benefits, learn, and evolve or retire the product.
 
 **Gate: Periodic review: persevere, change or stop.** A periodic review decides whether to persevere, change or stop. PRINCE2 closes with a benefits assessment and plans later benefit reviews <sup>[26](#source-26)</sup>.
 
-**Lines running:** none; the trunk carries the work here.
+**Lines running:** Agent operations and guardrails (Agent identities recertified; rules pruned)
 
 **What good looks like**
 
@@ -404,7 +447,7 @@ The pick for an enterprise team and the pick for a solo builder, side by side, w
 | Orchestration | 04 | Apache Airflow | Windows Task Scheduler, cron or a GitHub Actions schedule | The open-source standard; Airflow 3.0 (22 April 2025) added versioned workflows and event-driven assets <sup>[66](#source-66)</sup>. | Dagster: asset-centred platforms with strong lineage (judgement); Data Factory pipelines: Microsoft estate | Data Factory pipelines |
 | Schema migrations | 04 | Flyway or Liquibase; SQL database projects in Microsoft shops | Flyway Community | Plain SQL migrations, numbered and checksummed. Note: undo migrations, drift detection and state-based deployment are Flyway Enterprise features, not Community <sup>[49](#source-49)</sup>. | Liquibase: changelogs with rollback; Community 5.0 moved to the Functional Source License in September 2025, so check it for products you sell <sup>[56](#source-56)</sup>; SQL database projects (SqlPackage): a declarative, state-based model, Microsoft's recommended format <sup>[67](#source-67)</sup>; Atlas: declarative schema with migration linting (judgement) | SQL database projects |
 | SQL editor | 04 | VS Code with the MSSQL extension; SQL Server Management Studio for administration | Same | Azure Data Studio was retired on 28 February 2026 and gets no security fixes <sup>[52](#source-52)</sup>. | DBeaver or DataGrip: multi-engine work (judgement) | VS Code, SSMS |
-| Source control and CI/CD | 04, 07 | GitHub with GitHub Actions | GitHub with GitHub Actions | GitHub is used by 81.1% of Stack Overflow 2025 respondents and is the most desired tool (59.3%) <sup>[44](#source-44)</sup>. It runs the playbook's tests on every push <sup>[1](#source-1)</sup>. | Azure DevOps: the client has standardised on it (16.6% use); GitLab: self-managed single application, common in European public sector (35.6% use) <sup>[44](#source-44)</sup> | GitHub and Azure DevOps are both Microsoft |
+| Source control and CI/CD | 03A, 04, 07 | GitHub with GitHub Actions | GitHub with GitHub Actions | GitHub is used by 81.1% of Stack Overflow 2025 respondents and is the most desired tool (59.3%) <sup>[44](#source-44)</sup>. It runs the playbook's tests on every push <sup>[1](#source-1)</sup>. | Azure DevOps: the client has standardised on it (16.6% use); GitLab: self-managed single application, common in European public sector (35.6% use) <sup>[44](#source-44)</sup> | GitHub and Azure DevOps are both Microsoft |
 | Infrastructure as code | 02, 07 | Terraform or OpenTofu; Bicep if Azure only | Docker Compose; Bicep when handing over to an Azure client | Multi-cloud and the most common infrastructure-as-code tool among professionals (Terraform 18.7%, 2025) <sup>[44](#source-44)</sup>. Terraform moved to the restrictive Business Source License on 10 August 2023 <sup>[53](#source-53)</sup>; OpenTofu is the open "drop-in replacement" <sup>[54](#source-54)</sup>. | Bicep: Azure-only work, no state file to manage <sup>[55](#source-55)</sup>; Pulumi: teams who want general-purpose languages (judgement) | Bicep |
 | Containers | 04, 07 | Docker; Kubernetes for many services at scale | Docker Compose | Docker is used by 71.1%, the biggest one-year rise of any technology surveyed (17 points, 2024 to 2025) <sup>[44](#source-44)</sup>. 82% of container users run Kubernetes in production (CNCF, January 2026) <sup>[64](#source-64)</sup>. | Azure Container Apps: managed containers on Azure without running Kubernetes (judgement) | Azure Container Apps, AKS |
 | Unit and integration tests | 04, 06 | tSQLt (SQL Server), pgTAP (PostgreSQL), pytest (Python) | tSQLt or pytest, run by continuous integration | tSQLt runs each test in a transaction and can fake tables and spy on procedures <sup>[58](#source-58)</sup>. Static checks catch a slice of bugs, not most: type checkers would have caught about 15% of sampled public JavaScript bugs <sup>[76](#source-76)</sup>. | pytest calling the database: tests spanning Python loaders and SQL (judgement) | None needed |
@@ -418,7 +461,8 @@ The pick for an enterprise team and the pick for a solo builder, side by side, w
 | Monitoring and observability | 08, 10 | Grafana stack or Datadog, built on OpenTelemetry | Grafana alerts plus data checks on every load | OpenTelemetry is the open standard for traces, metrics and logs <sup>[95](#source-95)</sup>. In a vendor-run survey of 1,363 practitioners, cost was the top selection criterion (65%) <sup>[168](#source-168)</sup>. | Azure Monitor: workloads on Azure (judgement); Sentry: application errors and crashes, for example the mobile app (judgement) | Azure Monitor |
 | On-call and alerting *(judgement)* | 08 | PagerDuty | Phone alerts from Grafana during agreed hours | Mature escalation and rota features. Do not start new work on Opsgenie: new sales stopped on 4 June 2025 and support ends on 5 April 2027 <sup>[65](#source-65)</sup>. | Jira Service Management: Atlassian shops | None first-party |
 | Hypercare and support tickets *(judgement)* | 08, 09 | The client's service desk: ServiceNow in large enterprises, Jira Service Management in Atlassian shops | GitHub Issues with a hypercare label and agreed response times | Hypercare issues must land where the support team will own them after handover, so use the client's desk where possible. | A shared issue list: when the client has no desk | None (Dynamics 365 is not the usual pick) |
-| AI coding assistants | 04 | GitHub Copilot under enterprise licensing, with an agent | Claude Code with locked tests and hooks | 84% of developers use or plan to use AI tools, yet 46% distrust their accuracy (Stack Overflow 2025) <sup>[45](#source-45)</sup>. DORA 2025 found AI raises throughput but has a negative relationship with delivery stability <sup>[22](#source-22)</sup>. Use it with locked tests and independent review. | Cursor: an AI-first editor (judgement) | GitHub Copilot |
+| AI coding assistants | 03A, 04 | GitHub Copilot under enterprise licensing, with an agent | Claude Code with locked tests and hooks | 84% of developers use or plan to use AI tools, yet 46% distrust their accuracy (Stack Overflow 2025) <sup>[45](#source-45)</sup>. DORA 2025 found AI raises throughput but has a negative relationship with delivery stability <sup>[22](#source-22)</sup>. Use it with locked tests and independent review. | Cursor: an AI-first editor (judgement) | GitHub Copilot |
+| Agent policy and guardrails | 03A, 04 | Managed settings pushed centrally, with protected branches and code owners | Project settings, a hook before each tool call, a repository checker and a pre-commit check, owned by one guardrails agent | Managed settings sit above every other level: "Nothing in your own settings files or `--settings` overrides a managed key" <sup>[181](#source-181)</sup>. Lists merge, so a developer can add to a managed deny list but not remove from it <sup>[182](#source-182)</sup>. Permission rules and a sandbox cover different layers: if the shell is allowed, a command can still reach an address that a web rule denies <sup>[182](#source-182)</sup>. | GitHub Copilot cloud agent: organisation owners enable it and choose its repositories <sup>[183](#source-183)</sup>; it pushes to a single branch and "cannot approve or merge a pull request" <sup>[179](#source-179)</sup> | GitHub Copilot policies and branch protection |
 | Workflow automation *(judgement)* | 09 | Power Automate in Microsoft 365 clients | Scripts plus a scheduler | Business-owned flows stay inside the client's licences and support. | n8n: self-hosted automations; its licence allows use only for your own internal business or non-commercial purposes, so do not resell it inside a product <sup>[57](#source-57)</sup> | Power Automate |
 
 ### Changes since 2023 that affect tool choice
@@ -639,25 +683,28 @@ The same trunk line, run three ways: a lean solo product, an enterprise programm
 4. **Confirm the model and dictionary** (station 03, Modelling). Reuse the conformed dimensions and the shared contract views; add council-specific attributes; agree wireframes in Grafana. Every figure must link to a source; the install stops if one does not <sup>[4](#source-4)</sup>.
    - Tools: SQL in git; Grafana wireframes
    - Done when: G2: wireframes and data dictionary approved
-5. **Walking skeleton, then slices** (station 04, Build). Trace one number from the council's own file to one panel in the test environment (G3). Then build slices, for example Scope 2 electricity by building, through the slice loop with fortnightly demos.
+5. **Set up the agent team and its guardrails** (station 03A, Agent team). One build agent, a separate test session, a code-check agent and a guardrails agent, each with one job and a list of what it may write. A short rule file with a check for every rule, a hook, and permission rules that deny secrets and any folder where council data could appear. A fresh read-only chat tests the guardrails before the first slice <sup>[192](#source-192)</sup>.
+   - Tools: Claude Code project settings, a hook and a checker
+   - Done when: GA: guardrails tested and frozen; roster approved
+6. **Walking skeleton, then slices** (station 04, Build). Trace one number from the council's own file to one panel in the test environment (G3). Then build slices, for example Scope 2 electricity by building, through the slice loop with fortnightly demos.
    - Tools: Flyway, tSQLt or pytest, GitHub Actions, Grafana
    - Done when: G3, then G4 per slice
-6. **Load history and rehearse the cutover** (station 05, Migration). Load the agreed history; reconcile row counts and totals to the council's own figures; write the cutover runbook. The clean-room rebuild from the release bundle is the rehearsal.
+7. **Load history and rehearse the cutover** (station 05, Migration). Load the agreed history; reconcile row counts and totals to the council's own figures; write the cutover runbook. The clean-room rebuild from the release bundle is the rehearsal.
    - Tools: Python loader, SQL invariant checks
    - Done when: Council data owner signs the reconciliation
-7. **Harden and assure** (station 06, Testing). Restore test, read-only dashboard login check, a security checklist mapped to the council's Essential Eight items, two usability rounds with 3 to 5 council users per role, a k6 smoke test.
+8. **Harden and assure** (station 06, Testing). Restore test, read-only dashboard login check, a security checklist mapped to the council's Essential Eight items, two usability rounds with 3 to 5 council users per role, a k6 smoke test.
    - Tools: Restore script, k6, Dependabot
    - Done when: G5: assurance, usability and security green
-8. **Release and install** (station 07, Go-live). Council IT installs from the bundle and rebuilds from an empty database. Include a software bill of materials with versions and hashes, because Essential Eight application control means council IT must allow-list what runs. Do not pin an old Grafana: the council patches within 2 weeks.
+9. **Release and install** (station 07, Go-live). Council IT installs from the bundle and rebuilds from an empty database. Include a software bill of materials with versions and hashes, because Essential Eight application control means council IT must allow-list what runs. Do not pin an old Grafana: the council patches within 2 weeks.
    - Tools: Release bundle zip with checksums
    - Done when: Go/no-go checklist signed
-9. **Hypercare (proposed 4 to 6 weeks)** (station 08, Hypercare). Supervise the first council-run data load; weekly check-in; defect log; council IT runs one restore. You work only through the council's own remote access with multi-factor authentication and a time-limited account <sup>[137](#source-137)</sup>.
+10. **Hypercare (proposed 4 to 6 weeks)** (station 08, Hypercare). Supervise the first council-run data load; weekly check-in; defect log; council IT runs one restore. You work only through the council's own remote access with multi-factor authentication and a time-limited account <sup>[137](#source-137)</sup>.
    - Tools: Issue list with a hypercare label; Grafana alerts
    - Exit criteria: One clean council-run load, one council-run restore, zero open high-severity defects
-10. **Handover** (station 09, Handover). IT handbook with patching, backup, restore with measured restore time, and credential rotation. Revoke your access. Offer an annual update service, or close.
+11. **Handover** (station 09, Handover). IT handbook with patching, backup, restore with measured restore time, and credential rotation. Revoke your access. Offer an annual update service, or close.
    - Tools: Handover pack (Word and PDF)
    - Done when: G6: client rebuilds from the package and signs off
-11. **Operate and improve** (station 10, Improve). Quarterly review against the success measure and kill criteria; annual reference data updates.
+12. **Operate and improve** (station 10, Improve). Quarterly review against the success measure and kill criteria; annual reference data updates.
    - Tools: A quarterly review
    - Done when: Persevere, change or stop
 
@@ -697,25 +744,28 @@ The same trunk line, run three ways: a lean solo product, an enterprise programm
 4. **Data model** (station 03, Modelling). A datapoint catalogue table versioned for both ESRS sets, a long-tail typed fact table plus heavy fact tables for energy, emissions and workforce, type 2 history on reporting dimensions, staging with "as submitted" rows <sup>[3](#source-3)</sup>. Add a taxonomy element identifier column now. Use a Data Vault integration layer only if source count and change rate justify it.
    - Tools: erwin or ER/Studio; dbt on the chosen platform
    - Done when: Data stewards approve the dictionary
-5. **Walking skeleton (Jan to Mar 2027)** (station 04, Build). Trace one SAP figure (for example Scope 1 from fuel purchases) through to the disclosed number, with lineage. Draft the control matrix.
+5. **Approve the agents and set central policy** (station 03A, Agent team). Run the risk analysis that ANSSI and BSI ask for before AI tools are introduced, and use company accounts <sup>[175](#source-175)</sup>. Push permission rules centrally as managed settings <sup>[181](#source-181)</sup>, give each agent its own tracked identity with least-privilege access <sup>[176](#source-176)</sup>, and protect the main branch with code-owner review <sup>[184](#source-184)</sup>. Agents work in development only, never on production data or secrets <sup>[173](#source-173)</sup>.
+   - Tools: Managed settings; branch protection; the organisation's identity system
+   - Done when: GA: risk analysis done; agent roster and limits approved
+6. **Walking skeleton (Jan to Mar 2027)** (station 04, Build). Trace one SAP figure (for example Scope 1 from fuel purchases) through to the disclosed number, with lineage. Draft the control matrix.
    - Tools: Datasphere replication flow; dbt; Power BI
    - Done when: One figure traced; assurer agrees the approach
-6. **Build by topical standard (Apr to Sep 2027)** (station 04, Build). Slices by standard, E1 first. Run quarterly dry-run closes; reconcile every slice to SAP.
+7. **Build by topical standard (Apr to Sep 2027)** (station 04, Build). Slices by standard, E1 first. Run quarterly dry-run closes; reconcile every slice to SAP.
    - Tools: dbt tests; GitHub Actions or Azure DevOps
    - Done when: Each slice reconciled
-7. **Comparatives and migration** (station 05, Migration). Load FY2024 and FY2025 history for comparatives; open a restatement log.
+8. **Comparatives and migration** (station 05, Migration). Load FY2024 and FY2025 history for comparatives; open a restatement log.
    - Tools: Data migration scripts; reconciliation reports
    - Done when: Data owners sign comparatives
-8. **Test (Oct to Dec 2027)** (station 06, Testing). System integration testing with production SAP extracts, a full dry run on Q3 data, control testing, user acceptance by data owners, operational acceptance by the platform team, performance at close-period volumes.
+9. **Test (Oct to Dec 2027)** (station 06, Testing). System integration testing with production SAP extracts, a full dry run on Q3 data, control testing, user acceptance by data owners, operational acceptance by the platform team, performance at close-period volumes.
    - Tools: Xray; Playwright; k6
    - Done when: UAT and OAT signed; controls tested
-9. **Go-live is the first FY2027 close (Jan to Mar 2028)** (station 07, Go-live). Cutover means switching the close to the new platform, with a go/no-go before close starts.
+10. **Go-live is the first FY2027 close (Jan to Mar 2028)** (station 07, Go-live). Cutover means switching the close to the new platform, with a go/no-go before close starts.
    - Tools: Release pipeline; close calendar
    - Done when: Go/no-go
-10. **Hypercare through the close and assurance** (station 08, Hypercare). Daily stand-up during the close, defect triage inside the close calendar, restatement log, support for the assurer's fieldwork.
+11. **Hypercare through the close and assurance** (station 08, Hypercare). Daily stand-up during the close, defect triage inside the close calendar, restatement log, support for the assurer's fieldwork.
    - Tools: ServiceNow or Jira Service Management
    - Exit criteria: Assurance report signed and post-close review held
-11. **Business as usual** (station 09, Handover). A sustainability reporting controller owns the platform; quarterly closes; taxonomy updates when the ESEF standards land.
+12. **Business as usual** (station 09, Handover). A sustainability reporting controller owns the platform; quarterly closes; taxonomy updates when the ESEF standards land.
    - Tools: Runbooks in Confluence
    - Done when: Operations accepts ownership
 
@@ -752,25 +802,28 @@ The same trunk line, run three ways: a lean solo product, an enterprise programm
 4. **Data model** (station 03, Modelling). Third normal form core with constraints; choose a shard key early if multi-region writes are likely; decide where staleness is acceptable (feeds) and where it is not (bookings, payments) <sup>[86](#source-86)</sup>.
    - Tools: SQL in git; Prisma or Flyway migrations
    - Done when: Model approved
-5. **Walking skeleton** (station 04, Build). One screen to one API to one table, with crash reporting wired in and continuous integration building signed apps.
+5. **Agent team and guardrails** (station 03A, Agent team). Give each coding agent its own identity and "short-lived, narrowly scoped tokens per task" <sup>[177](#source-177)</sup>. Keep signing keys, store credentials and production data out of any agent's reach <sup>[173](#source-173)</sup>. Protect the main branch so an agent's pull request needs a person's approval <sup>[179](#source-179), [184](#source-184)</sup>.
+   - Tools: Managed or project settings; branch protection
+   - Done when: GA: guardrails tested; roster approved
+6. **Walking skeleton** (station 04, Build). One screen to one API to one table, with crash reporting wired in and continuous integration building signed apps.
    - Tools: GitHub Actions; Crashlytics or Sentry
    - Done when: Skeleton green
-6. **Build in slices behind feature flags** (station 04, Build). Wrap every slice in a flag so it can be rolled out gradually and rolled back. Note that OpenAI announced its purchase of Statsig on 2 September 2025, a supplier risk to weigh <sup>[161](#source-161)</sup>.
+7. **Build in slices behind feature flags** (station 04, Build). Wrap every slice in a flag so it can be rolled out gradually and rolled back. Note that OpenAI announced its purchase of Statsig on 2 September 2025, a supplier risk to weigh <sup>[161](#source-161)</sup>.
    - Tools: Firebase Remote Config or LaunchDarkly <sup>[151](#source-151), [162](#source-162)</sup>
    - Done when: Definition of Done per slice
-7. **Harden** (station 06, Testing). Device testing on a device farm, not Firebase Test Lab, which shuts down on 30 September 2027 <sup>[150](#source-150)</sup>. AWS Device Farm runs only in the us-west-2 (Oregon) region, so keep production data out of tests; stress and spike load tests; check App Store privacy details and the Play Data safety form against every software development kit (SDK) <sup>[146](#source-146), [165](#source-165), [147](#source-147)</sup>; accessibility to WCAG 2.2; target Android API level 36, required from 31 August 2026 <sup>[157](#source-157)</sup>.
+8. **Harden** (station 06, Testing). Device testing on a device farm, not Firebase Test Lab, which shuts down on 30 September 2027 <sup>[150](#source-150)</sup>. AWS Device Farm runs only in the us-west-2 (Oregon) region, so keep production data out of tests; stress and spike load tests; check App Store privacy details and the Play Data safety form against every software development kit (SDK) <sup>[146](#source-146), [165](#source-165), [147](#source-147)</sup>; accessibility to WCAG 2.2; target Android API level 36, required from 31 August 2026 <sup>[157](#source-157)</sup>.
    - Tools: AWS Device Farm (BrowserStack not researched); k6
    - Done when: Release candidate passes
-8. **Beta** (station 06, Testing). TestFlight allows up to 10,000 external testers and builds expire after 90 days <sup>[143](#source-143)</sup>. New personal Play developer accounts need at least 12 testers opted in for 14 days before production access <sup>[158](#source-158)</sup>.
+9. **Beta** (station 06, Testing). TestFlight allows up to 10,000 external testers and builds expire after 90 days <sup>[143](#source-143)</sup>. New personal Play developer accounts need at least 12 testers opted in for 14 days before production access <sup>[158](#source-158)</sup>.
    - Tools: TestFlight; Play closed testing
    - Done when: Beta quality targets met
-9. **Launch** (station 07, Go-live). App Store phased release over 7 days: 1%, 2%, 5%, 10%, 20%, 50%, then 100% <sup>[142](#source-142)</sup>. Play staged rollouts work only for updates, not a first release <sup>[144](#source-144)</sup>, so launch Android with a soft launch in a few countries and server-side flags.
+10. **Launch** (station 07, Go-live). App Store phased release over 7 days: 1%, 2%, 5%, 10%, 20%, 50%, then 100% <sup>[142](#source-142)</sup>. Play staged rollouts work only for updates, not a first release <sup>[144](#source-144)</sup>, so launch Android with a soft launch in a few countries and server-side flags.
    - Tools: App Store Connect; Play Console
    - Done when: Go/no-go
-10. **Hypercare** (station 08, Hypercare). On-call within Google's limits: at most 25% of an engineer's time, and at least 8 engineers for single-site 24/7 cover <sup>[73](#source-73)</sup>. Watch Android vitals: crash rate 1.09% and app-not-responding rate 0.47% overall, 8% per phone model, on a 28-day average <sup>[145](#source-145)</sup>. Daily triage and a hot-fix lane.
+11. **Hypercare** (station 08, Hypercare). On-call within Google's limits: at most 25% of an engineer's time, and at least 8 engineers for single-site 24/7 cover <sup>[73](#source-73)</sup>. Watch Android vitals: crash rate 1.09% and app-not-responding rate 0.47% overall, 8% per phone model, on a 28-day average <sup>[145](#source-145)</sup>. Daily triage and a hot-fix lane.
    - Tools: Crashlytics or Sentry; PagerDuty
    - Exit criteria: Rollout at 100% with no pause; vitals under thresholds; crash-free sessions at target for 2 weeks; no open severity 1 or 2 incidents
-11. **Operate and improve** (station 10, Improve). Service level objectives with error budgets; experiments; DORA delivery metrics.
+12. **Operate and improve** (station 10, Improve). Service level objectives with error budgets; experiments; DORA delivery metrics.
    - Tools: Grafana or Datadog; Amplitude
    - Done when: Quarterly product review
 
@@ -998,6 +1051,29 @@ Read on 5 October 2026 unless dated otherwise. The type says how much weight eac
 168. <a id="source-168"></a>[Grafana Labs 4th Annual Observability Survey (1,363 responses)](https://www.businesswire.com/news/home/20260318124666/en/Grafana-Labs-4th-Annual-Observability-Survey-Reveals-a-Field-at-a-Crossroads-AI-Economics-Complexity-and-the-Enduring-Power-of-Open-Source). Business Wire, 18 Mar 2026. *Vendor-run survey*
 169. <a id="source-169"></a>[Microsoft named a leader in the 2025 Gartner Magic Quadrant for Analytics and BI](https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/microsoft-named-a-leader-in-the-2025-gartner%C2%AE-magic-quadrant%E2%84%A2-for-analytics-and-/5174132). Microsoft Fabric blog, 18 Jun 2025. *Vendor claim*
 170. <a id="source-170"></a>[Access data offline (Cloud Firestore)](https://firebase.google.com/docs/firestore/manage-data/enable-offline). Firebase, undated. *Vendor documentation*
+171. <a id="source-171"></a>[NIST AI 600-1: Artificial Intelligence Risk Management Framework, Generative Artificial Intelligence Profile](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf). NIST, Jul 2024, read 1 Dec 2026. *Government guidance*
+172. <a id="source-172"></a>[ISO/IEC 42001:2023, AI management system](https://webstore.iec.ch/publication/90574). ISO and IEC, 18 Dec 2023, read 1 Dec 2026 (abstract and publisher preview only). *Standard (abstract)*
+173. <a id="source-173"></a>[AI Insights: AI Coding Assistants for developers in HMG](https://www.gov.uk/government/publications/ai-insights/ai-insights-ai-coding-assistants-for-developers-in-hmg-html). UK Government Digital Service, updated 3 Aug 2026, read 1 Dec 2026. *Government guidance*
+174. <a id="source-174"></a>[AI Policy overhauled with new Impact assessment tool and Procurement guidance](https://www.dta.gov.au/media-releases/ai-policy-overhauled-new-impact-assessment-tool-and-procurement-guidance). Digital Transformation Agency (Australia), 2 Dec 2025, read 1 Dec 2026 (media release; the policy itself was not read). *Government*
+175. <a id="source-175"></a>[AI Coding Assistants](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/KI/ANSSI_BSI_AI_Coding_Assistants.pdf?__blob=publicationFile&v=7). ANSSI and BSI, 4 Oct 2024, read 1 Dec 2026. *Government guidance*
+176. <a id="source-176"></a>[Model AI Governance Framework for Agentic AI, version 1.5](https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf). IMDA (Singapore), 20 May 2026, updated 5 Jun 2026, read 1 Dec 2026. *Government guidance*
+177. <a id="source-177"></a>[OWASP Top 10 for Agentic Applications, Version 2026](https://genai.owasp.org/download/52117/?tmstv=1765059207). OWASP, Dec 2025, read 1 Dec 2026. *Community standard*
+178. <a id="source-178"></a>[NHI1:2025 Improper Offboarding (OWASP Non-Human Identities Top 10)](https://owasp.github.io/www-project-non-human-identities-top-10/2025/1-improper-offboarding/). OWASP, 2025, read 1 Dec 2026. *Community standard*
+179. <a id="source-179"></a>[Risks and mitigations for GitHub Copilot cloud agent](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations). GitHub, undated, read 1 Dec 2026. *Vendor documentation*
+180. <a id="source-180"></a>[Code of Practice for the Cyber Security of AI](https://www.gov.uk/government/publications/ai-cyber-security-code-of-practice/code-of-practice-for-the-cyber-security-of-ai). UK Department for Science, Innovation and Technology, 31 Jan 2025, read 1 Dec 2026. *Government guidance*
+181. <a id="source-181"></a>[Settings files and precedence (Claude Code)](https://code.claude.com/docs/en/settings). Anthropic, undated, read 1 Dec 2026. *Vendor documentation*
+182. <a id="source-182"></a>[Set up Claude Code for your organization](https://code.claude.com/docs/en/admin-setup). Anthropic, undated, read 1 Dec 2026. *Vendor documentation*
+183. <a id="source-183"></a>[Managing GitHub Copilot in the cloud for your organization](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/add-copilot-cloud-agent). GitHub, undated, read 1 Dec 2026. *Vendor documentation*
+184. <a id="source-184"></a>[About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches). GitHub, undated, read 1 Dec 2026. *Vendor documentation*
+185. <a id="source-185"></a>[Making Claude Code safer with sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing). Anthropic, 20 Oct 2025, read 1 Dec 2026. *Engineering blog (own system)*
+186. <a id="source-186"></a>[Replit makes vibe-y promise to prevent vibe coding disasters](https://www.theregister.com/2025/07/22/replit_saastr_response/). The Register, 22 Jul 2025, read 1 Dec 2026. *Secondary (trade press)*
+187. <a id="source-187"></a>[Security Update for Amazon Q Developer Extension for Visual Studio Code (Version #1.84), bulletin AWS-2025-015](https://aws.amazon.com/security/security-bulletins/AWS-2025-015/). AWS, 23 Jul 2025, updated 25 Jul 2025, read 1 Dec 2026. *Vendor primary*
+188. <a id="source-188"></a>[Malicious versions of Nx and some supporting plugins were published (advisory GHSA-cxm3-wv7p-598c)](https://github.com/nrwl/nx/security/advisories/GHSA-cxm3-wv7p-598c). Nx on GitHub, 27 Aug 2025, read 1 Dec 2026. *Vendor primary*
+189. <a id="source-189"></a>[Introducing DORA's inaugural AI Capabilities Model](https://cloud.google.com/blog/products/ai-machine-learning/introducing-doras-inaugural-ai-capabilities-model). Google Cloud, 23 Sep 2025, read 1 Dec 2026. *Survey-based guidance*
+190. <a id="source-190"></a>[ATLAS data changelog](https://github.com/mitre-atlas/atlas-data/blob/main/CHANGELOG.md). MITRE, read 1 Dec 2026. *Community standard*
+191. <a id="source-191"></a>["Your AI, My Shell": Demystifying Prompt Injection Attacks on Agentic AI Coding Editors](https://arxiv.org/abs/2509.22040). Liu and colleagues, arXiv 2509.22040, version 2 of 28 Apr 2026, read 1 Dec 2026. *Preprint*
+192. <a id="source-192"></a>[Project Setup Checklist (39 steps, updated from the Fjordvik build)](project-setup-checklist.md). Own method, Nov 2026. *Own method*
+193. <a id="source-193"></a>[Fjordvik guardrails: the rule file, its checks and its change history](https://github.com/voneeci/fjordvik/blob/main/GUARDRAILS.md). Own portfolio project on synthetic data, first edition 2 Nov 2026, read 1 Dec 2026; build dates are from the repository's commit history. *Own method*
 
 ## Glossary
 
@@ -1006,10 +1082,12 @@ Read on 5 October 2026 unless dated otherwise. The type says how much weight eac
 | ADR | Architecture decision record |
 | AI | Artificial intelligence |
 | AKS | Azure Kubernetes Service |
+| ANSSI | French national cyber security agency |
 | API | Application programming interface |
 | AWS | Amazon Web Services |
 | BAU | Business as usual |
 | BI | Business intelligence |
+| BSI | German Federal Office for Information Security |
 | C4 | Context, containers, components, code: a diagramming method |
 | CAP / PACELC | Consistency, availability, partition tolerance; and its extension adding latency against consistency |
 | CDC | Change data capture |
@@ -1019,25 +1097,34 @@ Read on 5 October 2026 unless dated otherwise. The type says how much weight eac
 | COSO | Committee of Sponsoring Organizations of the Treadway Commission |
 | CQRS | Command query responsibility segregation |
 | DORA | DevOps Research and Assessment |
+| DSIT | Department for Science, Innovation and Technology (UK) |
+| DTA | Digital Transformation Agency (Australia) |
 | ECC | SAP ERP Central Component |
 | EFRAG | European Financial Reporting Advisory Group |
 | ERP | Enterprise resource planning |
 | ESEF | European Single Electronic Format |
 | ESRS | European Sustainability Reporting Standards |
 | FY | Financial year |
+| GDS | Government Digital Service (UK) |
 | GX | Great Expectations |
 | HANA | SAP's in-memory database |
 | HTTP / REST | Hypertext Transfer Protocol / representational state transfer |
 | IDC | International Data Corporation |
+| IMDA | Infocomm Media Development Authority (Singapore) |
 | iPaaS | Integration platform as a service |
 | ISO/IEC | International Organization for Standardization / International Electrotechnical Commission |
 | ISSA | International Standard on Sustainability Assurance |
 | ITIL | IT service management framework (formerly IT Infrastructure Library) |
+| MCP | Model Context Protocol |
+| MITRE ATLAS | MITRE's knowledge base of attack techniques against AI systems |
 | NFR | Non-functional requirement |
+| NHI | Non-human identity |
+| NIST | National Institute of Standards and Technology (US) |
 | NSW | New South Wales |
 | OAT | Operational acceptance testing |
 | OData | Open Data Protocol |
 | ODP | Operational Data Provisioning (SAP) |
+| OWASP | Open Worldwide Application Security Project |
 | OWASP ZAP | Open Worldwide Application Security Project Zed Attack Proxy |
 | PDF | Portable Document Format |
 | QA | Quality assurance |
@@ -1055,4 +1142,4 @@ Read on 5 October 2026 unless dated otherwise. The type says how much weight eac
 | XBRL | eXtensible Business Reporting Language |
 | YAML | YAML Ain't Markup Language |
 
-Compiled 5 October 2026 by the research agent (Claude) from four research passes and a personal research wiki. Figures are dated at their source. Vendor statements are marked as vendor claims. Proposals that are not from a source say so. Re-check tool licences and product names every quarter.
+Compiled 5 October 2026 by the research agent (Claude) from four research passes and a personal research wiki. Figures are dated at their source. Vendor statements are marked as vendor claims. Proposals that are not from a source say so. Re-check tool licences and product names every quarter. Station 03A, gate GA and the ninth workstream were added on 1 December 2026 from a fifth research pass (sources 171 to 193, read on 1 December 2026).
