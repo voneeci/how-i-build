@@ -181,7 +181,7 @@ Agree what the data means and how it is stored.
 
 Give every AI agent one role and tested limits before anything is built.
 
-**In the playbook:** Not in the playbook yet. Steps 3 to 6 and 12 to 16 of the [project setup checklist](project-setup-checklist.md) are the lean version <sup>[192](#source-192)</sup>.
+**In the playbook:** Not in the playbook yet. Steps 3 to 6, 12, 13 and 17 to 19 of the [project setup checklist](project-setup-checklist.md) are the lean version <sup>[192](#source-192)</sup>.
 
 **Deliverables**
 
